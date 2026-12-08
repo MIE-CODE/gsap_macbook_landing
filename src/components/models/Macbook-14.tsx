@@ -15,6 +15,11 @@ import { useEffect, type JSX } from "react";
 import type { GLTF } from "three-stdlib";
 import { useMacbookStore } from "../../store";
 import { noChangeParts } from "../../constants";
+function applyScreenColorSpace(texture: THREE.Texture) {
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+}
+
 type GLTFAction = THREE.AnimationClip;
 type GLTFResult = GLTF & {
   nodes: {
@@ -67,9 +72,7 @@ export default function MacBookModel14(props: JSX.IntrinsicElements["group"]) {
   const { nodes, materials, scene } = useGLTF(
     "/models/macbook-14-transformed.glb",
   ) as unknown as GLTFResult;
-  const texture = useTexture("/screen.png");
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.needsUpdate = true;
+  const texture = useTexture("/screen.png", applyScreenColorSpace);
   useEffect(() => {
     scene.traverse((child) => {
       if (child instanceof THREE.Mesh) {
