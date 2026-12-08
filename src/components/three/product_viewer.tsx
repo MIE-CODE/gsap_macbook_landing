@@ -18,10 +18,10 @@ const ProductViewer = () => {
         <div className="flex-center gap-5 mt-5">
           <div className="color-control">
             <div
-              onClick={() => setColor("#adb5db")}
+              onClick={() => setColor("#A6A6A6")}
               className={clsx(
                 "bg-neutral-300",
-                color === "#adb5db" && "active",
+                color === "#A6A6A6" && "active",
               )}
             />
             <div

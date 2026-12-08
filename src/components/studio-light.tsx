@@ -27,7 +27,7 @@ export default function StudioLight() {
         intensity={Math.PI * 0.2}
       />
       <spotLight
-        position={[0, 15, 5]}
+        position={[0, 18, 5]}
         angle={0.15}
         decay={0}
         intensity={Math.PI * 4}
