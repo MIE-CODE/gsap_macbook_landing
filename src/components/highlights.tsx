@@ -9,7 +9,7 @@ export default function Highlights() {
     gsap.to([".left-column", ".right-column"], {
       scrollTrigger: {
         trigger: "#highlights",
-        start: isMobile ? "bottom bottom" : "top top",
+        start: isMobile ? "top bottom" : "top top",
       },
       opacity: 1,
       y: 0,

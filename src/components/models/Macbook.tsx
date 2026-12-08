@@ -68,6 +68,16 @@ export function Macbook(props: JSX.IntrinsicElements["group"]) {
   ) as unknown as GLTFResult;
   const screen = useVideoTexture(texture);
   useEffect(() => {
+    const video = screen.image;
+    if (!(video instanceof HTMLVideoElement)) return;
+
+    void video.play()?.catch(() => {});
+
+    return () => {
+      video.pause();
+    };
+  }, [screen]);
+  useEffect(() => {
     scene.traverse((child) => {
       if (child instanceof THREE.Mesh) {
         if (!noChangeParts.includes(child.name)) {

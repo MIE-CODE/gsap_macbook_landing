@@ -14,20 +14,47 @@ import { useMacbookStore } from "../store";
 const ModelScroll = () => {
   const groupRef = useRef<THREE.Group>(null);
   const isMobile = useMediaQuery({ query: "(max-width: 1024px)" });
-  const { setTexture } = useMacbookStore();
+  const setTexture = useMacbookStore((state) => state.setTexture);
   useEffect(() => {
-    featureSequence.forEach((feature) => {
-      const v = document.createElement("video");
-      Object.assign(v, {
-        src: feature.videoPath,
-        muted: true,
-        playsInline: true,
-        preload: "auto",
-        crossOrigin: "anonymous",
-      });
+    const section = document.getElementById("features");
+    if (!section) return;
 
-      v.load();
-    });
+    const videos: HTMLVideoElement[] = [];
+
+    const preload = () => {
+      featureSequence.forEach((feature) => {
+        const video = document.createElement("video");
+        Object.assign(video, {
+          src: feature.videoPath,
+          muted: true,
+          playsInline: true,
+          preload: "auto",
+          crossOrigin: "anonymous",
+        });
+        video.load();
+        videos.push(video);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        preload();
+        observer.disconnect();
+      },
+      { rootMargin: "400px 0px" },
+    );
+
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+      videos.forEach((video) => {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      });
+    };
   }, []);
 
   useGSAP(() => {
@@ -57,32 +84,27 @@ const ModelScroll = () => {
       });
     }
 
-    tl.call(() => setTexture("/videos/feature-1.mp4"))
-      .to(".box1", {
-        opacity: 1,
-        y: 0,
-        delay: 1,
-      })
-      .call(() => setTexture("/videos/feature-2.mp4"))
-      .to(".box2", {
-        opacity: 1,
-        y: 0,
-      })
-      .call(() => setTexture("/videos/feature-3.mp4"))
-      .to(".box3", {
-        opacity: 1,
-        y: 0,
-      })
-      .call(() => setTexture("/videos/feature-4.mp4"))
-      .to(".box4", {
-        opacity: 1,
-        y: 0,
-      })
-      .call(() => setTexture("/videos/feature-5.mp4"))
-      .to(".box5", {
-        opacity: 1,
-        y: 0,
-      });
+    const segments: { at: number; src: string }[] = [];
+
+    featureSequence.forEach(({ videoPath, boxClass, delay }) => {
+      segments.push({ at: tl.duration(), src: videoPath });
+      tl.to(boxClass, { opacity: 1, y: 0, delay });
+    });
+
+    let activeTexture = "";
+    const syncTexture = () => {
+      const time = tl.time();
+      let src = segments[0]?.src ?? "";
+      for (const segment of segments) {
+        if (time >= segment.at) src = segment.src;
+      }
+      if (!src || src === activeTexture) return;
+      activeTexture = src;
+      setTexture(src);
+    };
+
+    tl.eventCallback("onUpdate", syncTexture);
+    syncTexture();
   }, []);
 
   return (

@@ -63,7 +63,7 @@ export default function Performance() {
         },
       );
     },
-    { scope: sectionRef, dependencies: [isMobile] },
+    { scope: sectionRef, dependencies: [isMobile], revertOnUpdate: true },
   );
 
   return (
