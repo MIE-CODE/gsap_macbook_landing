@@ -1,12 +1,54 @@
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { useMediaQuery } from "react-responsive";
+
 export default function Highlights() {
+  const isMobile = useMediaQuery({ query: "(max-width: 1024px)" });
+
+  useGSAP(() => {
+    gsap.to([".left-column", ".right-column"], {
+      scrollTrigger: {
+        trigger: "#highlights",
+        start: isMobile ? "bottom bottom" : "top top",
+      },
+      opacity: 1,
+      y: 0,
+      stagger: 0.5,
+      ease: "power1.inOut",
+    });
+  }, []);
   return (
     <section id="highlights">
-      <div className="wrapper">
-        <div className="max-w-3xs space-y-14">
-          <div className="space-y-2">
-            <p>Up to</p>
-            <h3>4x faster</h3>
-            <p>pro rendering performance than M2</p>
+      <h2>There's never been a better time to upgrade.</h2>
+      <h3>Here's what you get with the new Macbook Pro.</h3>
+      <div className="masonry">
+        <div className="left-column">
+          <div>
+            <img src="/laptop.png" alt="laptop" />
+            <p>Fly through demanding task up to 9.8x faster.</p>
+          </div>
+          <div>
+            <img src="/sun.png" alt="sun" />
+            <p>
+              A stunning <br /> Liquid Retina XDR <br /> display.
+            </p>
+          </div>
+        </div>
+        <div className="right-column">
+          <div className="apple-gradient">
+            <img src="/ai.png" alt="AI" />
+            <p>
+              Built for <br />
+              <span>Apple Intelligence.</span>
+            </p>
+          </div>
+          <div>
+            <img src="/battery.png" alt="battery" />
+            <p>
+              Up to <span className="green-gradient"> 14 more hours </span>{" "}
+              battery life.{" "}
+              <span className="text-dark-100">(Up to 24 hours total.)</span>
+            </p>
           </div>
         </div>
       </div>
