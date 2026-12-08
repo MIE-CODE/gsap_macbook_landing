@@ -108,9 +108,12 @@ export default function Features() {
         <ambientLight intensity={0.5} />
         <ModelScroll />
       </Canvas>
-      <div className="abosolute inset-0">
+      <div className="absolute inset-0">
         {features.map((feature, index) => (
-          <div className={clsx("box", `box${index + 1}`, feature.styles)}>
+          <div
+            key={index}
+            className={clsx("box", `box${index + 1}`, feature.styles)}
+          >
             <img src={feature.icon} alt={feature.highlight} />
             <p>
               <span className="text-white">{feature.highlight}</span>{" "}

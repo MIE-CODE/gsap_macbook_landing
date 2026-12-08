@@ -1,15 +1,26 @@
+import { footerLinks } from "../constants";
+
 export default function Footer() {
   return (
-    <section id="footer">
-      <div className="wrapper">
-        <div className="max-w-3xs space-y-14">
-          <div className="space-y-2">
-            <p>Up to</p>
-            <h3>4x faster</h3>
-            <p>pro rendering performance than M2</p>
-          </div>
-        </div>
+    <footer>
+      <div className="info">
+        <p>
+          Lorem ipsum dolor sit, amet consectetur adipisicing elit. Blanditiis
+          magni inventore
+        </p>
+        <img src="/logo.svg" alt="Apple logo" />
       </div>
-    </section>
+      <hr />
+      <div className="links">
+        <p>Copyright © 2024 Apple Inc. All rights reserved.</p>
+        <ul>
+          {footerLinks.map(({ label, link }) => (
+            <li key={label}>
+              <a href={link}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </footer>
   );
 }
