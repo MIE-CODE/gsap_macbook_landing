@@ -68,6 +68,8 @@ export default function MacBookModel14(props: JSX.IntrinsicElements["group"]) {
     "/models/macbook-14-transformed.glb",
   ) as unknown as GLTFResult;
   const texture = useTexture("/screen.png");
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
   useEffect(() => {
     scene.traverse((child) => {
       if (child instanceof THREE.Mesh) {

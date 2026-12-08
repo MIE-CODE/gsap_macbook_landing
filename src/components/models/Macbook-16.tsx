@@ -67,6 +67,8 @@ export function MacBookModel16(props: JSX.IntrinsicElements["group"]) {
     "/models/macbook-16-transformed.glb",
   ) as unknown as GLTFResult;
   const texture = useTexture("/screen.png");
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
   useEffect(() => {
     scene.traverse((child) => {
       if (child instanceof THREE.Mesh) {
